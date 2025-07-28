@@ -47,5 +47,11 @@ Weaving: This is the process by which aspects are integrated into the main busin
 4. Pointcut declaration - same pointcut for different advices
     - defined separately using @Pointcut and then referenced by the advice annotation
 
+# Declaring Advice- e.g you want to advice you friend for interview so when you will give the advice
+1. @After
+2. @Before
+3. @AfterReturning
+4. @AfterThrowing
+5. @Around -
 
 

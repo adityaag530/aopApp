@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @Slf4j
-@Aspect // this is one aspect let say logging
+//@Aspect // this is one aspect let say logging
 public class LoggingAspect {
 
 //    @Before("execution(* orderPackage(..))")
