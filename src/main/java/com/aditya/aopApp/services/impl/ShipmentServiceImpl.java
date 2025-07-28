@@ -7,14 +7,17 @@ package com.aditya.aopApp.services.impl;
  */
 
 import com.aditya.aopApp.services.ShipmentService;
+import com.aditya.aopApp.services.aspect.MyLogging;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
 public class ShipmentServiceImpl implements ShipmentService {
 
     @Override
+    @MyLogging
     public String orderPackage(Long orderId) {
 
         // secondary code - additional functionality
@@ -31,6 +34,7 @@ public class ShipmentServiceImpl implements ShipmentService {
     }
 
     @Override
+    @Transactional
     public String trackPackage(Long orderId) {
         // log.info("trackPackage is called");
 

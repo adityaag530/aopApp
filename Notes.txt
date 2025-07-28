@@ -26,3 +26,26 @@ Weaving: This is the process by which aspects are integrated into the main busin
          It can happen at different times: compile-time, load-time, or even runtime.
 
 * In one Aspect we can define multiple Advices(@Before, @After)
+
+# Pointcuts
+- define join points where advices should be applied.
+- expression can be defined using, annotation or xml configurations
+- search for online doc for defing point cuts
+
+1. execution type pointcut - after execution or before execution of methods;
+    e.g
+    @Before("execution(* orderPackage(..))") // any method with name orderPackage with any argument(..) and any return type(*)
+    public void beforeOrderPackage(JoinPoint joinPoint){ // this is action/aspect that is to be done
+        log.info("Before orderPackage called from Logging Aspect");
+    }
+
+- spring will weave this bean with proxy bean
+2. within - when you want to limit the advice to a particular class or package, without focusing on specific methods.
+
+3. annotation kind pointcut: when you want to apply advice to methods annotated with a particular annotation.
+
+4. Pointcut declaration - same pointcut for different advices
+    - defined separately using @Pointcut and then referenced by the advice annotation
+
+
+
