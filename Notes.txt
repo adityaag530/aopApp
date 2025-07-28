@@ -1,0 +1,28 @@
+AOP: separating concerns that is involved in each layer (presentation, business, data access layer)
+    e.g logging, security, caching, transaction management
+
+- things that are not posssible though oops
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-aop</artifactId>
+    </dependency>
+
+ques to ask - What piece of code and where you want to put it?
+
+benefits of AOP:
+- cleaner and more focused code
+- reduce code duplication
+- enhanced modularity
+- loose coupling and enhanced flexibility
+
+Key concepts in AOP:
+Aspect: An aspect is a module that encapsulates a single cross-cutting concern.
+Join Point: These are specific points in your program where you might want to inject additional behavior or logic.
+            e.g methods generally before method , before constructor, of after method
+Advice: It’s the code associated with an aspect that gets executed when a specific join point is reached.
+Pointcut: They are expressions that match certain join points.
+          e.g expression defined in Advices - where exactly we want to call it.
+Weaving: This is the process by which aspects are integrated into the main business logic.
+         It can happen at different times: compile-time, load-time, or even runtime.
+
+* In one Aspect we can define multiple Advices(@Before, @After)
