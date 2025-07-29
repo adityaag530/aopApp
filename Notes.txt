@@ -55,3 +55,29 @@ Weaving: This is the process by which aspects are integrated into the main busin
 5. @Around -
 
 
+# AOP - Internal Working - with Spring Proxy
+- Proxy beans - proxy of normal beans
+- all validation, @Transactional, @Cacheable, @Async are spring feature that rely on proxies
+   to apply cross cutting conern, before it does on actual bean it do on proxies
+- spring decides itself if proxies are needed for e.g in AOP it is needed.
+
+how proxies are created:
+1. jdk dynamic proxies
+2. CDLIB: Code generation lib proxy
+
+
+Realworld Use case of Aop:
+1. Security aspect - less used,  if not using @Secured or @PreAuthorise.
+2. Caching Aspect
+3. Exception Handling Aspect
+
+Do we really need aop:
+- Transactional : for db transactions, @Transactional is sufficient, well optimized, and esier to configure
+- Security: For method-level security, @Secured, @PreAuthorize and @RolesAllowed are often more
+            straingt forward than creating custom security aspects.
+- Validation: @Valid annotaions provide built-in input validation at the controller and service level.
+- Caching: @Cacheable, is powerful and integrate directly with spring's caching abstraction, so
+            custom caching with AOP is usually unnecessary unless you have a unique requirement.
+
+* AOP is better for logging, advance loggin and monitoring
+
